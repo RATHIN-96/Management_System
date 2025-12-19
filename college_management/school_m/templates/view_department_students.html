@@ -1,0 +1,192 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Student Details</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'view_ds.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+        integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+   
+    body {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.216), rgba(255, 255, 255, 0.392)),
+        url("{% static 'image/college.png' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    
+    
+
+    
+       h1 {
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #ffffff;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      margin-top: 80px;
+      background-color: #3333334d;
+    }
+
+    /* Table Container */
+    .ta {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px 25px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table thead {
+      background: linear-gradient(90deg, #ffbb00, #ffd86b);
+      color: #333;
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(255, 230, 150, 0.3);
+      transition: 0.3s;
+    }
+
+    .table-info {
+      background-color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    /* Back Button */
+    
+    .btn-back {
+      background: linear-gradient(90deg, #0b63ff, #00a3ff);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background: linear-gradient(90deg, #0076ff, #00c3ff);
+      transform: translateY(-2px);
+    }
+    
+
+     @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .ta {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-transparent fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-unity me-2 "></i>
+       <i style="color: rgb(255, 255, 255);">EduCore Institute</i>  
+      </a>
+      <div class="ms-auto">
+        <a href="/logout/" class=" nav-link badge rounded-pill
+        " style="background-color: rgb(249, 34, 34); color: white;font: size 10px;">LOGOUT</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Body -->
+  <div class="bdy text-center">
+    <h1>Student Details</h1>
+
+    <div class="ta">
+      {% if students %}
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle">
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for student in students %}
+              <tr>
+                <td class="table-info">
+                  {% if student.stud_id.first_name %}
+                    {{ student.stud_id.first_name }} {{ student.stud_id.last_name }}
+                  {% else %}
+                    {{ student.stud_id.username }}
+                  {% endif %}
+                </td>
+                <td class="table-info">{{ student.stud_id.username }}</td>
+                <td class="table-info">{{ student.stud_id.email }}</td>
+                <td class="table-info">{{ student.age }}</td>
+                <td class="table-info">{{ student.phone }}</td>
+                <td class="table-info">{{ student.department_id.department_name }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="no-students text-muted">No students found in your department.</p>
+      {% endif %}
+
+      <a href="/tp" class="btn-back text-white mt-3">
+        <i class="ri-arrow-left-line"></i> Back
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+   <footer class="text-center py-3 bg-transparent text-white mt-4">
+    <p class="mb-0">© 2025 Created by <strong>Rathin</strong></p>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+          crossorigin="anonymous"></script>
+
+</body>
+</html>

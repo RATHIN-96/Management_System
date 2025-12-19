@@ -1,0 +1,309 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+     <style>
+        body{
+            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+        }
+        .container{
+            text-align: left;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            
+            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+        
+        }
+        .container input {
+            border-radius: 7px;
+            
+        }
+        .foot{
+            background-color: black;
+            width: 100%;
+            height: 60px;
+        }
+        h1{
+            padding: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: rgba(255, 228, 196, 0.881);
+            text-shadow: 1px 1px 3px rgb(255, 255, 255);
+        }
+     </style>
+
+</head>
+<body>
+
+      <h1> Registration</h1>
+
+    <div class="container">
+        
+        <form action="" class="form-contol" method="post">
+            {% csrf_token %}
+            <br>
+
+            <label for="">FIRST NAME</label><br>
+            <input type="text" name="fname" class="form-contol"><br>
+
+            <label for="">LAST NAME</label><br>
+            <input type="text" name="lname" class="form-contol"><br>
+
+            <label for="">AGE</label><br>
+            <input type="number" name="age" class="form-contol"><br>
+
+            <label for="">EMAIL</label><br>
+            <input type="email" name="email" class="form-contol"><br>
+
+            <label for="">PHONE NUMBER</label><br>
+            <input type="number" name="phone" class="form-contol"><br>
+
+            <label for="">USER NAME</label><br>
+            <input type="text" name="uname" class="form-contol"><br>
+
+            <label for="">PASSWORD</label><br>
+            <input type="password" name="pswd" class="form-contol"><br>
+
+            <label for="">SELECT TYPE</label><br>
+            
+            <select name="select" id="" required>
+                <option value="">SELECT</option>
+                <option value="TEACHER">TEACHER</option>
+                <option value="STUDENT">STUDENT</option>
+                
+            </select>
+            <br>
+
+            <label for="">SELECT DEPARTMENT</label>
+            <select name="depart" id="" class="form-select">
+                {% for i in dep %}
+                    
+                    <option value="{{ i.id }}">{{ i.department_name }}</option>
+                {% endfor %}
+            </select>
+        <input type="submit" value="SUBMIT" class="btn btn-info m-2"> <a href="/hm" class="btn btn-info">Back</a>
+        </form>
+    </div>
+    <footer >
+
+        <div class="foot"></div>
+  
+    </footer>
+    
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+    crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+           background:  url("{% static 'image/RRR.jpeg' %}")  center/cover no-repeat fixed;
+            padding:40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-box {
+            background-color: #2e2f308b;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 40px 50px;
+            width: 80%;
+            max-width: 600px;
+            margin-top: 70px;
+        }
+
+        .form-title {
+            background-color: #0404048c;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fffdfd;
+            font-size: 1.8rem;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .btn-custom {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 10px 30px;
+            width: 100%;
+        }
+
+        
+        
+         .btn-submit {background-image: linear-gradient(to right, #0b9016 0%, #02fceb  51%, #0a9f0d  100%)}
+         .btn-submit {
+            margin: 10px;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            text-shadow: 1px 1px 2px black;
+            color: white;            
+            /* box-shadow: 0 0 4px #ffffff; */
+            border-radius: 10px;
+            display: block;
+          }
+
+          .btn-submit:hover {
+            background-position: right center; 
+            color: #fff;
+            text-decoration: none;
+          }
+         
+          
+         .btn-back {background-image: linear-gradient(to right, #13198f 0%, #02effc  51%, #0b13ae  100%)}
+         .btn-back {
+            margin: 10px;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            text-shadow: 1px 1px 2px black;
+            color: white;            
+            /* box-shadow: 0 0 4px #ffffff; */
+            border-radius: 10px;
+            display: block;
+          }
+
+          .btn-back:hover {
+            background-position: right center; 
+            color: #fff;
+            text-decoration: none;
+          }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-unity "></i>
+        <i style="  color: rgb(255, 255, 255);">EduCore Institute</i>  
+      </a>
+      <div class="ms-auto">
+        
+ 
+      </div>
+    </div>
+  </nav>
+
+
+    <div class="form-box">
+        <div class="form-title">REGISTRATION</div>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <label>First Name</label>
+                    <input type="text" name="fname" class="form-control" required>
+                </div>
+
+                <div class="col-md-12">
+                    <label>Last Name</label>
+                    <input type="text" name="lname" class="form-control" required>
+                </div>
+
+                <div class="col-md-12">
+                    <label>Age</label>
+                    <input type="number" name="age" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Phone Number</label>
+                    <input type="number" name="phone" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>User Name</label>
+                    <input type="text" name="uname" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Password</label>
+                    <input type="password" name="pswd" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Select Type</label>
+                    <select name="select" class="form-select" required>
+                        <option value="">Select</option>
+                        <option value="TEACHER">Teacher</option>
+                        <option value="STUDENT">Student</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Select Department</label>
+                    <select name="depart" class="form-select" required>
+                        {% for i in dep %}
+                            <option value="{{ i.id }}">{{ i.department_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-custom btn-submit mt-3">SUBMIT</button>
+                </div>
+
+                <div class="col-md-6">
+                    <a href="/hm" class="btn btn-custom btn-back mt-3 d-block text-center">Back</a>
+                </div>
+            </div>
+        </form>
+    </div>
+
+  
+
+</body>
+</html>

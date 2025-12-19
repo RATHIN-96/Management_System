@@ -1,0 +1,178 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher View</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+  integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+  integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <style>
+    body {
+      
+      
+       background-image:linear-gradient(rgba(0, 229, 255, 0.241), rgba(255, 255, 255, 0.121)), url("{% static 'image/classroom.jpeg' %}");
+       background-size: cover; 
+       background-position: center;
+       background-repeat: no-repeat;
+       background-attachment: fixed;
+       font-family: 'Poppins', sans-serif;
+
+
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 0;
+      color: #fff;
+    }
+
+    .container {
+      background: #fff;
+      color: #333;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      padding: 25px;
+      max-width: 1000px;
+      width: 90%;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+   
+
+    h1 {
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #ffffff;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      margin-top: 80px;
+      background-color: #33333374;
+    }
+
+    table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead tr {
+      background-color: #007bff;
+      color: #fff;
+      text-align: center;
+    }
+
+    tbody tr:hover {
+      background-color: #cfdde6;
+      transition: 0.3s;
+    }
+
+    td, th {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+  
+    .btn-back {
+      background: linear-gradient(90deg, #0b63ff, #00a3ff);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-back:hover {
+      background: linear-gradient(90deg, #0076ff, #00c3ff);
+      transform: translateY(-2px);
+    }
+    
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-unity"></i>
+        <i style="color: rgb(255, 255, 255);">EduCore Institute</i>  
+      </a>
+      <div class="ms-auto">
+        
+           <i class="bi bi-circle-fill " style="color: rgb(9, 255, 0);">{{fn}} {{sn}}</i>
+      
+        <a href="/logout/" class=" nav-link badge rounded-pill
+        " style="background-color: rgb(249, 34, 34); color: white;"><i class="bi bi-box-arrow-left "></i>LOGOUT</a>
+        
+
+       
+      </div>
+    </div>
+  </nav>
+
+
+<body>
+  <h1><i class="ri-user-3-line"></i> TEACHER DETAILS</h1>
+
+  <div class="container">
+    <table class="table table-bordered table-hover align-middle">
+      <thead>
+        <tr>
+          <th>FIRST NAME</th>
+          <th>LAST NAME</th>
+          <th>AGE</th>
+          <th>EMAIL</th>
+          <th>PHONE NUMBER</th>
+          <th>DEPARTMENT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for i in data %}
+        <tr>
+          <td>{{ i.teacher_id.first_name }}</td>
+          <td>{{ i.teacher_id.last_name }}</td>
+          <td>{{ i.age }}</td>
+          <td>{{ i.teacher_id.email }}</td>
+          <td>{{ i.phone }}</td>
+          <td>{{ i.department_id.department_name }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-muted">No teacher records found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+      <a href="/addmin/" class="btn-back"><i class="bi bi-arrow-left-circle"></i> Back</a>
+    </div>
+  </div>
+
+   <footer class="text-center py-3 bg-transparent text-white mt-4">
+    <p class="mb-0">© 2025 Created by <strong>Rathin</strong></p>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

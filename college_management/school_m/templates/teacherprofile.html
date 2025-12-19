@@ -1,0 +1,140 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Profile</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <style>
+    /* Background */
+    body {
+      background-image: 
+        url("{% static 'image/download.jpeg' %}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      text-align: center;
+      min-height: 80vh;
+    }
+
+
+
+    /* Profile Card */
+    .profile-card {
+      background: rgba(255, 255, 255, 0.436);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      max-width: 450px;
+      margin: 120px auto;
+      padding: 30px 40px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      margin-top: 220px; 
+    }
+
+    
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    /* Buttons */
+    .btn {
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 500;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    .btn-warning {
+      background: linear-gradient(90deg, #ffc107, #f9d852);
+      color: #222;
+      border: none;
+    }
+
+    .btn-danger {
+      background: linear-gradient(90deg, #ff4b4b, #f97979);
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.9;
+    }
+
+    footer {
+      color: white;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(60, 60, 60, 0.8));
+      font-size: 0.9rem;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-unity"></i>
+        <i style="color: rgb(255, 174, 0);font-size: 26px;text-shadow: 1px 1px 2px black;">EduCore <span style="color: rgb(1, 37, 240);">Institute</span></i>   
+      </a>
+      <div class="ms-auto">
+        
+           <i class="bi bi-circle-fill " style="color: rgb(9, 255, 0);">{{fn}} {{sn}}</i>
+      
+        <a href="/logout/" class=" nav-link badge rounded-pill
+        " style="background-color: rgb(249, 34, 34); color: white;"><i class="bi bi-box-arrow-left "></i>LOGOUT</a>
+        
+
+       
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Section -->
+  <div class="profile-card">
+    
+    <h1>TEACHER PROFILE</h1>
+    <h2>{{ fn }} {{ sn }}</h2>
+
+    <div class="d-flex flex-column">
+      <a href="/teachedit/" class="btn btn-warning"><i class="bi bi-pencil-square"></i> Edit Profile</a>
+      <a href="/teachview_department/" class="btn btn-danger"><i class="bi bi-people-fill"></i> View Students</a>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="mb-0">© 2025 Created by <strong>Rathin</strong></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   
+
+    <!-- bootstrap -->
+     
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+      
+      <!-- css -->
+   
+      <style>
+        body{
+           
+           background-image:linear-gradient(rgba(0, 229, 255, 0.241), rgba(255, 255, 255, 0.121)), url("{% static 'image/studying.jpeg' %}");
+           background-size: cover;
+           
+           background-position: center;
+           background-repeat: no-repeat;
+           background-attachment: fixed;
+           font-family: 'Poppins', sans-serif;
+        
+   
+        }
+        .butns{
+          background: rgba(255, 255, 255, 0.278);
+          margin-top: 120px;
+          text-align: center;
+          width: 300px ;
+          height: 120px;
+          margin-left: 450px;
+          padding: 45px;
+          border-radius: 8px;
+          
+        
+        }
+        #info{
+          margin-left: 25px;
+        }
+        /* .butns a{
+          color: white;
+        } */
+
+        
+       h1 {
+        color: aliceblue;
+          text-align: center;
+          text-shadow: 2px 2px 4px black;
+          background: rgba(0, 0, 0, 0.268);
+          width: max-content;
+          margin: 30px;
+         
+        }
+         h4 {
+        color: aliceblue;
+          margin-top: 10px;
+          text-align: center;
+          text-shadow: 2px 2px 4px black;
+          background: rgba(0, 0, 0, 0.311);
+          width: max-content;
+          margin: 30px;
+         
+        }
+        p{
+          color: aliceblue;
+          margin-top: 10px;
+          text-align: center;
+          text-shadow: 2px 2px 4px black;
+          background: rgba(255, 247, 0, 0.393);
+          margin: 30px;
+          border-radius: 9px;
+        }
+        h4 span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+      </style>
+
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i class="bi bi-unity"></i>
+        <i style="color: rgb(255, 255, 255);">EduCore Institute</i>  
+      </a>
+      <div class="ms-auto">
+        
+           <i class="bi bi-circle-fill " style="color: rgb(9, 255, 0);">{{fn}} {{sn}}</i>
+      
+        <a href="/hm" class=" nav-link badge rounded-pill
+        " style="background-color: rgb(249, 34, 34); color: white;"><i class="bi bi-box-arrow-left "></i>LOGOUT</a>
+        
+
+       
+      </div>
+    </div>
+  </nav>
+   
+
+    <h1 style="margin-top: 110px;">Welcome {{fn}} {{sn}}</h1>
+
+    <h4><span style="animation-delay:0.30s;margin-right:6px;">Have A </span><span style="animation-delay:1s;margin-right:6px;"> Nice</span><span style="animation-delay:1.30s;margin-right:6px;"> Day</span><span style="animation-delay:2s;margin-right:6px; color: rgb(255, 255, 0);"><i class="bi bi-emoji-smile-fill"></i></span></h4>
+    <p>No matter how hard things get, never give up on your dreams. Every bit of effort you put in today builds the foundation for your tomorrow. Stay focused, stay strong, and keep moving forward — success is waiting for you just beyond your comfort zone.</p>
+
+   <div class="butns">
+
+      <a href="/studedit/" class="btn btn-warning">Edit Profile</a>
+   </div>
+    
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

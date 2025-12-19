@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+      
+      icon cdn
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+      integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+      <style>
+        .table{
+            margin: 30px;
+            padding: 3px;
+            width: 300px;
+            text-align: center;
+            
+        }
+        .ri-delete-bin-fill:hover{
+            color: red;
+        }
+         .ri-checkbox-circle-line,.ri-delete-bin-fill{
+            font-size: 25px;
+        }
+      </style>
+</head>
+<body>
+  <button  style="text-decoration: none; margin-left: 400px;  border: none;"><a href="/addmin/" class="btn btn-close" style="text-decoration: none;"></a></button>
+
+    <table class="table table-bordered table-primary">
+        <tr>
+            <th>Department Name</th>
+            <th></th>
+        </tr>
+        {% for i in data %}
+          <tr>
+            <td>{{ i.department_name}}</td>
+            <td><a href="/dep_del/{{i.id}}" class="btn" onclick="confirm('Are You Sure Want To Delete The Department  ')"><i class="ri-delete-bin-fill"></i></a></td>
+          </tr>
+        {% endfor %}
+    </table>
+    
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department List</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+  integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- Remix Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+  integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body {
+      background-image:linear-gradient(rgba(80, 249, 255, 0.349), rgba(255, 255, 255, 0.163)), url("{% static 'image/college.png' %}");
+      font-family: 'Poppins', sans-serif;
+      color: #ffffffc9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      color: #333;
+      width: 90%;
+      max-width: 700px;
+      padding: 20px 30px;
+      margin-top: 100px;
+    }
+
+    .card h2 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: #007bff ;
+      color: #fff;
+      text-align: center;
+    }
+
+    td {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .ri-delete-bin-fill {
+      font-size: 24px;
+      color: #404040;
+      transition: 0.2s ease-in-out;
+    }
+
+    .ri-delete-bin-fill:hover {
+      transform: scale(1.2);
+      color: #ff0019;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 10px;
+      
+      
+    }
+
+    .bi-x-circle {
+      float:right;
+      border: none;
+      color: #333;
+      width: max-content;
+      font-size: 25px;
+      transition: 0.3s;
+    }
+
+    .bi-x-circle:hover {
+     color: #dc3545;
+    
+    } 
+    #bbt{
+      background: red;}
+  </style>
+</head>
+
+<body>
+
+  
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dange-transparent fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <i  class="bi bi-unity"></i> 
+        <i style="color: rgb(255, 174, 0);font-size: 26px;text-shadow: 1px 1px 2px black;">EduCore <span style="color: rgb(1, 37, 240);">Institute</span></i>  
+      </a>
+      <div class="ms-auto">
+        
+        
+        <i class="bi bi-circle-fill " style="color: rgb(9, 255, 0);">{{un}}</i>
+         <a href="/logout/" class="nav-link badge rounded-pill " id="bbt">LOGOUT<i class="bi bi-box-arrow-left"></i></a>
+        
+      </div>
+    </div>
+  </nav>
+
+  
+  
+
+  <!-- Main Card -->
+  <div class="card">
+    <a href="/addmin/" ><i class="bi bi-x-circle"></i></a>
+    <h2>Department List</h2>
+    <table class="table table-bordered table-hover align-middle">
+      <thead >
+        <tr>
+          <th class="table bg-primary text-white">Department Name</th>
+          <th class="table bg-primary text-white">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in data %}
+        <tr>
+          <td>{{ i.department_name }}</td>
+          <td>
+            <a href="/dep_del/{{ i.id }}" onclick="return confirm('Are you sure you want to delete this department?')" class="btn btn-sm">
+              <i class="ri-delete-bin-fill"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" class="text-muted">No departments found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+   <footer class="text-center py-3 bg-transparent text-dark mt-4">
+    <p class="mb-0">© 2025 Created by <strong>Rathin</strong></p>
+</footer>
+
+</body>
+</html>
