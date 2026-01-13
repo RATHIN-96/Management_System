@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-$a15io*e_6kj8-zn*5p-9&%9p_fsi@5q=4-=&a4(psz33hccx)
 DEBUG = True
 
 ALLOWED_HOSTS = ['*',
-                 'RATHIN96.pythonanywhere.com']
+]
 
 
 # Application definition
